@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Panduan OSINT beretika: kenali enam alat, keterbatasannya, dan risiko penyalahgunaan.">
+  <title>Panduan OSINT yang Bertanggung Jawab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243a;
+      --muted: #526179;
+      --paper: #f5f7fb;
+      --card: #fff;
+      --line: #dce3ed;
+      --blue: #175cd3;
+      --navy: #101b2d;
+      --warn-bg: #fff4e5;
+      --warn-ink: #743b00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+    .hero {
+      padding: 4.5rem max(1.25rem, calc((100% - 1080px) / 2)) 3.5rem;
+      color: white;
+      background: radial-gradient(ellipse at 82% 10%, #315a91 0, transparent 38%), var(--navy);
+    }
+    .eyebrow { color: #b8d2ff; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: .55rem 0 1rem; font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.08; letter-spacing: -.04em; }
+    .hero p { max-width: 680px; color: #d8e3f2; font-size: 1.13rem; }
+    .hero a { color: #c6dcff; }
+    main { width: min(1080px, calc(100% - 2.5rem)); margin: 0 auto; }
+    .notice {
+      margin: -1.3rem 0 3rem;
+      padding: 1.1rem 1.3rem;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-left: 5px solid #e98916;
+      border-radius: .65rem;
+      box-shadow: 0 8px 24px #17243a12;
+    }
+    section { padding: 1.25rem 0 2.5rem; }
+    h2 { margin: 0 0 .45rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -.025em; }
+    .intro { max-width: 760px; margin: 0 0 1.4rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    article {
+      padding: 1.35rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      box-shadow: 0 5px 16px #17243a08;
+    }
+    article h3 { margin: 0 0 .55rem; font-size: 1.2rem; }
+    article p { margin: .5rem 0; }
+    .label { color: var(--muted); font-weight: 700; }
+    .risk {
+      padding: 1.4rem;
+      border: 1px solid #f1c7bd;
+      border-radius: .85rem;
+      background: #fff9f7;
+    }
+    .risk h3 { margin-top: 0; }
+    .risk li { margin: .4rem 0; }
+    footer { margin-top: 2rem; padding: 2rem 1.25rem; background: var(--navy); color: #d8e3f2; text-align: center; }
+    footer a { color: #c6dcff; }
+    @media (max-width: 700px) {
+      .hero { padding-top: 3.4rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">Kenali batasnya • Jaga privasi</div>
+    <h1>Panduan OSINT yang Bertanggung Jawab</h1>
+    <p>Enam alat dari sebuah video pendek, dijelaskan secara ringkas—termasuk apa yang bisa dan tidak bisa disimpulkan, serta dampak jika disalahgunakan.</p>
+    <a href="https://youtube.com/shorts/0xQe5-zpMpk?si=uh0VXPvW9OWBlnlu">Lihat video sumber daftar ↗</a>
+  </header>
+
+  <main>
+    <aside class="notice" aria-label="Peringatan penggunaan">
+      <strong>Gunakan dengan izin dan tujuan yang sah.</strong> Informasi yang tampak publik tetap dapat bersifat pribadi. Jangan gunakan alat ini untuk menguntit, mengintimidasi, mempermalukan, menipu, atau mengungkap identitas/lokasi seseorang.
+    </aside>
+
+    <section aria-labelledby="tools-heading">
+      <h2 id="tools-heading">Alat yang disebut di video</h2>
+      <p class="intro">OSINT adalah pengumpulan dan analisis informasi dari sumber terbuka. Hasilnya hanyalah petunjuk: cocokkan secara hati-hati dan jangan jadikan satu kecocokan sebagai bukti identitas.</p>
+      <div class="grid">
+        <article>
+          <h3><a href="https://www.getcontact.com/">GetContact</a></h3>
+          <p><span class="label">Kegunaan:</span> melihat label/tag yang dikaitkan pengguna dengan nomor telepon pada layanan tersebut.</p>
+          <p><span class="label">Batasan:</span> bukan pelacak lokasi maupun bukti identitas. Tag dapat keliru, usang, atau mengungkap informasi yang orang lain simpan.</p>
+        </article>
+        <article>
+          <h3><a href="https://cekrekening.id/">CekRekening.id (Komdigi)</a></h3>
+          <p><span class="label">Kegunaan:</span> memeriksa apakah rekening pernah dilaporkan terkait dugaan penipuan.</p>
+          <p><span class="label">Batasan:</span> laporan bukan putusan hukum; tidak adanya laporan bukan jaminan aman. Verifikasi melalui bank dan kanal resmi.</p>
+        </article>
+        <article>
+          <h3><a href="https://lens.google/">Google Lens</a></h3>
+          <p><span class="label">Kegunaan:</span> mencari gambar serupa atau halaman publik tempat gambar muncul.</p>
+          <p><span class="label">Batasan:</span> kemiripan bukan bukti bahwa dua foto, akun, atau orang memiliki identitas yang sama. Hormati privasi dan hak cipta.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/sherlock-project/sherlock">Sherlock</a></h3>
+          <p><span class="label">Kegunaan:</span> proyek sumber terbuka untuk memeriksa nama pengguna pada sejumlah situs publik.</p>
+          <p><span class="label">Batasan:</span> hasil bisa keliru; nama pengguna yang sama tidak membuktikan akun-akun tersebut milik orang yang sama. Jangan gunakan untuk menguntit.</p>
+        </article>
+        <article>
+          <h3><a href="https://exiftool.org/">ExifTool</a></h3>
+          <p><span class="label">Kegunaan:</span> membaca metadata dalam foto/video, seperti model perangkat, waktu, atau koordinat GPS jika direkam.</p>
+          <p><span class="label">Batasan:</span> metadata bisa tidak ada atau tidak akurat. Periksa berkas yang Anda miliki/berizin; hapus lokasi sebelum berbagi bila perlu.</p>
+        </article>
+        <article>
+          <h3><a href="https://haveibeenpwned.com/">Have I Been Pwned</a> / <a href="https://periksadata.com/">Periksa Data</a></h3>
+          <p><span class="label">Kegunaan:</span> memeriksa apakah alamat email tercatat dalam insiden kebocoran data.</p>
+          <p><span class="label">Batasan:</span> gunakan email sendiri atau dengan izin. Jangan masukkan kata sandi; temuan kebocoran bukan bukti akun sedang diakses orang lain.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="safe-heading">
+      <h2 id="safe-heading">Gunakan secara aman</h2>
+      <ul>
+        <li>Tetapkan tujuan yang sah dan sesempit mungkin; minta persetujuan sebelum memeriksa orang lain.</li>
+        <li>Jangan menggabungkan data untuk mengungkap alamat, kebiasaan, lokasi langsung, identitas, atau akun pribadi.</li>
+        <li>Jangan melewati kontrol akses atau mengakses akun/perangkat tanpa izin. Patuhi ketentuan layanan.</li>
+        <li>Verifikasi lewat sumber resmi, minimalkan penyimpanan, batasi akses, dan hapus data saat tidak diperlukan.</li>
+        <li>Untuk kebocoran email: gunakan kata sandi unik, ganti kredensial terdampak, aktifkan MFA, dan waspadai phishing.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="consequences-heading">
+      <h2 id="consequences-heading">Jika disalahgunakan, dampaknya nyata</h2>
+      <div class="risk">
+        <h3>Risiko bagi orang lain dan bagi pelaku</h3>
+        <p>Doxxing, penguntitan, pelecehan, pemerasan, penipuan, pencurian identitas, dan penyebaran data pribadi dapat menyebabkan ancaman keselamatan, kerugian uang, pengambilalihan akun, serta kerusakan reputasi dan pekerjaan.</p>
+        <p>Secara khusus, <a href="https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022">Pasal 67 ayat (2) UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi</a> mengatur pengungkapan dengan sengaja dan melawan hukum atas data pribadi yang bukan milik pelaku: ancaman pidana penjara paling lama <strong>4 tahun dan/atau denda paling banyak Rp4 miliar</strong>. Penerapan pasal bergantung pada terpenuhinya unsur hukum dan fakta kasus—bukan setiap tindakan membagikan informasi otomatis memenuhi unsur tersebut. Aktivitas elektronik juga dapat bersinggungan dengan <a href="https://peraturan.bpk.go.id/Details/274494/uu-no-1-tahun-2024">UU No. 1 Tahun 2024 tentang perubahan kedua UU ITE</a>, bergantung pada perbuatannya.</p>
+        <p><strong>Ini bukan nasihat hukum.</strong> Jangan menyebarkan data yang ditemukan; laporkan melalui kanal resmi. Hubungi pihak berwenang jika ada ancaman atau penipuan.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Catatan sumber</h2>
+      <p class="intro">Nama alat dan urutan mengikuti <a href="https://youtube.com/shorts/0xQe5-zpMpk?si=uh0VXPvW9OWBlnlu">video sumber</a>. Tautan alat mengarah ke situs/proyek terkait. Fungsi dan kebijakan dapat berubah; halaman ini adalah materi edukasi, bukan rekomendasi menyelidiki individu.</p>
+    </section>
+  </main>
+  <footer>
+    Materi edukasi umum • <a href="https://github.com/riansio/panduan-osint-bertanggung-jawab">Lihat repositori dan README</a>
+  </footer>
+</body>
+</html>
